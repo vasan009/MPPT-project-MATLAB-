@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+EVMotorDesign/standalone/build/
+EVMotorDesign/standalone/dist/
+*.spec.bak
+
+# MATLAB
+*.asv
+*.slxc
+slprj/
+EVMotorDesign/standalone_matlab/
+EVMotorDesign/models/*.slx
+EVMotorDesign/**/EVMotorDesignReport.txt
+
+# Output
+out/
+*.png.tmp

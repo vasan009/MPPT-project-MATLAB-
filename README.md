@@ -10,7 +10,35 @@ vehicle specification, derives the traction requirements, sizes a machine
 anywhere in the 1 kW – 50 kW band, shows the full characteristic set for EV duty,
 and builds a Simulink model of the complete drive.
 
-### Quick start
+### Run it without MATLAB
+
+`EVMotorDesign/standalone/` is a pure-Python port of the toolbox packaged as a
+single executable — **no MATLAB, no MATLAB Runtime, no Python** needed to run
+it. Download `EVMotorDesign.exe` (or the Linux/macOS binary) from the latest
+**Actions → Build standalone executables** run, or build it in one command:
+
+```bat
+cd EVMotorDesign\standalone
+packaging\build.bat          REM Windows  -> dist\EVMotorDesign.exe
+```
+```bash
+cd EVMotorDesign/standalone
+./packaging/build.sh         # Linux/macOS -> dist/EVMotorDesign
+```
+
+Double-click for the GUI, or drive it from the command line:
+
+```bash
+EVMotorDesign --no-gui -p citycar --cycles --figures out/
+```
+
+It reproduces the MATLAB results exactly; the only thing it cannot do is build
+the Simulink model. See `EVMotorDesign/standalone/README.md`. If you do have
+MATLAB and want to compile the original toolbox instead, use
+`EVMotorDesign/packaging_matlab/build_standalone.m` (needs MATLAB Compiler to
+build and the free MATLAB Runtime to run).
+
+### Quick start (in MATLAB)
 
 ```matlab
 addpath(genpath('EVMotorDesign'));
@@ -56,9 +84,12 @@ run_EVMotorDesign_demo      % sizes, reports and plots everything
 | `app/EVMotorDesignApp.m` | interactive app (programmatic, no `.mlapp` binary) |
 | `examples/` | demo and machine-type trade study |
 | `docs/` | requirements rationale, method, and limitations |
+| `standalone/` | Python port + packaged executable (runs without MATLAB) |
+| `packaging_matlab/build_standalone.m` | MATLAB Compiler build (needs MATLAB) |
 
 ### Requirements
 
+To run the executable: nothing at all. To run the MATLAB toolbox:
 MATLAB R2021a or later. The analysis, plots and app need base MATLAB only;
 `evBuildSimulinkModel` additionally needs Simulink (but not Simscape or Motor
 Control Blockset).
