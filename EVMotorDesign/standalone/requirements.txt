@@ -1,0 +1,5 @@
+# Runtime dependencies of the standalone EV motor design tool.
+# tkinter is part of the Python standard library on Windows and macOS; on
+# Linux install the distribution package python3-tk for the GUI.
+numpy>=1.22
+matplotlib>=3.5
